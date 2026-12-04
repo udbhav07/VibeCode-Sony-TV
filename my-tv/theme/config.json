@@ -8,6 +8,10 @@
     "com.jio.media.jiotvplus",
     "com.spotify.tv.android"
   ],
-  "hidden_apps": ["com.sony.dtv.tvx"],
-  "live_tv_package": "com.sony.dtv.tvx"
+  "hidden_apps": [
+    "com.sony.dtv.tvx"
+  ],
+  "live_tv_package": "com.sony.dtv.tvx",
+  "columns": 7,
+  "fill_dock": false
 }

@@ -1,0 +1,5 @@
+{
+  // The launcher builds in podman with JDK 17 (make apk); the local JDK is too new for its Gradle 8.9.
+  "java.import.gradle.enabled": false,
+  "gradle.autoDetect": "off"
+}

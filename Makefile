@@ -28,7 +28,8 @@ debloat:   ; $(CYT)/tools/disable.sh $(LIST)
 # Builds the launcher APK in a container (no JDK/SDK here); tools/docker runs it with podman.
 apk:
 	podman image exists docker.io/library/eclipse-temurin:17-jdk || podman pull -q docker.io/library/eclipse-temurin:17-jdk
-	PATH="$(CURDIR)/tools:$$PATH" $(CYT)/tools/docker-build.sh
+	# localhost/: podman otherwise asks which registry to pull the short name from; the image is only ever built here.
+	IMAGE=localhost/cleanyourtv-android-build PATH="$(CURDIR)/tools:$$PATH" $(CYT)/tools/docker-build.sh
 launcher: apk ; SKIP_BUILD=1 $(CYT)/launcher/build-and-install.sh
 # Pushes a temp copy of my-tv/theme with GREETING_NAME from .env added, so the name stays out of git.
 theme:
