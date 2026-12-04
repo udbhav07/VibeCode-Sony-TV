@@ -40,6 +40,14 @@ public class DockSlotsTest {
         }
     }
 
+    @Test public void dockTilesGrowIntoTheRoomFreeSlotsLeave() {
+        // Six of seven: 7/6 bigger, which covers the row; two of seven stops at the cap; a full dock stays put.
+        assertEquals(Math.round(240 * 7f / 6), DockSlots.grownWidth(240, 7, 6));
+        assertEquals(Math.round(240 * DockSlots.MAX_DOCK_GROWTH), DockSlots.grownWidth(240, 7, 2));
+        assertEquals(240, DockSlots.grownWidth(240, 7, 7));
+        assertEquals(240, DockSlots.grownWidth(240, 7, 0));
+    }
+
     @Test public void addToDockFillsTheFirstFreeSlotWithoutAsking() {
         // Five apps in a seven-slot dock: the new one goes sixth; a full dock, or fill_dock true, asks instead.
         assertEquals(5, DockSlots.freeSlot(true, 5, 7));

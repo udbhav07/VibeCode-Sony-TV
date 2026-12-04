@@ -196,6 +196,8 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final boolean fillDock;
     /** Dock apps found at the last reload, and the empty slots after them. */
     private int docked, emptySlots;
+    /** The grid's card width, from onCreateViewHolder; dock tiles grow from it while the dock has free slots. */
+    private int baseTileWidth;
     /** Never shown as tiles (res/values/config.xml, hidden_apps). */
     private final Set<String> hidden;
     /** Apps pre-seeded into the App library's "added" set (config.xml library_apps); empty by default. */
@@ -416,6 +418,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         int width = parent.getWidth() > 0 ? parent.getWidth() : parent.getMeasuredWidth();
         int inner = width - parent.getPaddingLeft() - parent.getPaddingRight();
         int w = tileWidthPx(inner, parent.getHeight(), dockSize, rowsBelowDock, dockTitle, dockRow, density), h = tileHeightPx(w);
+        baseTileWidth = w;
         View card = v.findViewById(R.id.card);
         ViewGroup.LayoutParams cardLp = card.getLayoutParams();
         cardLp.width = w;
@@ -480,6 +483,9 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         boolean dockKind = DockSlots.inDockRow(dockRow, singleRow, position, dockSize);
         h.name.setVisibility(dockKind && restNameAlpha == 0f ? View.INVISIBLE : View.VISIBLE);
         h.inDock = dockKind;
+        // Views move between the dock and the grid when recycled, so every bind sets the card's size.
+        sizeCard(h, dockKind && !singleRow && emptySlots > 0
+                ? DockSlots.grownWidth(baseTileWidth, dockSize, docked) : baseTileWidth);
         boolean focused = h.card.isFocused();   // a rebind after reload() can hit the focused tile
         h.name.setAlpha(focused ? 1f : restNameAlpha);
         h.card.setScaleX(focused && animations ? focusScale() : 1f);
@@ -524,6 +530,20 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
             return true;
         });
+    }
+
+    private void sizeCard(Holder h, int w) {
+        if (w <= 0) return;
+        int ht = tileHeightPx(w);
+        ViewGroup.LayoutParams cardLp = h.card.getLayoutParams();
+        if (cardLp.width == w && cardLp.height == ht) return;
+        cardLp.width = w;
+        cardLp.height = ht;
+        h.card.setLayoutParams(cardLp);
+        ViewGroup.MarginLayoutParams nameLp = (ViewGroup.MarginLayoutParams) h.name.getLayoutParams();
+        nameLp.width = w;
+        nameLp.topMargin = ht + Math.round((dockRow ? 7 : 4) * ctx.getResources().getDisplayMetrics().density);
+        h.name.setLayoutParams(nameLp);
     }
 
     /** Opens the tile's activity by explicit component, with no extras: a card can name nothing else. */

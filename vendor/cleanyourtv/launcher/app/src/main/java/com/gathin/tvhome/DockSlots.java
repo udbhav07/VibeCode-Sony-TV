@@ -76,6 +76,18 @@ final class DockSlots {
         return position == docked ? ROW_SPANS - docked * each - (empty - 1) : 1;
     }
 
+    /** The most a dock tile grows when the dock has free slots, so a near-empty dock doesn't fill the screen. */
+    static final float MAX_DOCK_GROWTH = 1.5f;
+
+    /**
+     * Card width for a dock tile while the dock has free slots: the tiles grow by columns / docked, so they cover
+     * the row the missing apps left, up to MAX_DOCK_GROWTH. A full dock keeps the grid's width.
+     */
+    static int grownWidth(int baseWidth, int columns, int docked) {
+        if (docked <= 0 || docked >= columns) return baseWidth;
+        return Math.round(baseWidth * Math.min(MAX_DOCK_GROWTH, (float) columns / docked));
+    }
+
     /** Whether a tile sits in the dock row: every tile of a single row, else the first `dockSize` of the grid. */
     static boolean inDockRow(boolean dockRow, boolean singleRow, int position, int dockSize) {
         return dockRow && (singleRow || position < dockSize);
