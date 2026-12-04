@@ -1,7 +1,6 @@
 # Vibe coding my Sony Bravia
 
-This repo is how I cleaned up and took control of my Sony BRAVIA X9000H. Android calls it `BRAVIA VH1`, and it runs Android TV 12 with the Asia-Pacific firmware `BRAVIA_VH1_PA-user 12 STT2.230505.001.S137 626241`.
-
+This repo is how I cleaned up and took control of my Sony BRAVIA X9000H.
 It puts two open-source projects together:
 
 | Project | What it does here | How it reaches the TV |

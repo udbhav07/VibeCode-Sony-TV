@@ -1,7 +1,7 @@
 # Run `make help`. TV_HOST and BRAVIA_PSK come from .env (copy .env.example); keep the TV's IP fixed,
 # because the restore record is keyed by it.
 -include .env
-export TV_HOST BRAVIA_PSK
+export TV_HOST BRAVIA_PSK GREETING_NAME
 LIST ?= my-tv/debloat.txt
 STOCK_LAUNCHER ?= com.google.android.tvlauncher
 CYT = vendor/cleanyourtv
@@ -30,7 +30,10 @@ apk:
 	podman image exists docker.io/library/eclipse-temurin:17-jdk || podman pull -q docker.io/library/eclipse-temurin:17-jdk
 	PATH="$(CURDIR)/tools:$$PATH" $(CYT)/tools/docker-build.sh
 launcher: apk ; SKIP_BUILD=1 $(CYT)/launcher/build-and-install.sh
-theme:     ; $(CYT)/tools/theme.sh my-tv/theme
+# Pushes a temp copy of my-tv/theme with GREETING_NAME from .env added, so the name stays out of git.
+theme:
+	@t=$$(mktemp -d) && cp -r my-tv/theme/. $$t && python3 tools/greeting.py $$t/config.json \
+	  && $(CYT)/tools/theme.sh $$t; s=$$?; rm -rf $$t; exit $$s
 # Back to stock: re-enables what debloat disabled and hands Home back to Sony's launcher.
 restore:   ; $(CYT)/tools/restore.sh $(LIST) $(STOCK_LAUNCHER)
 adb-closed: ; $(PY) $(CYT)/tools/adb-closed.py $(TV_HOST)
