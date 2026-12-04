@@ -8,7 +8,7 @@ It puts two open-source projects together:
 | [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | Switches off ads, tracking and preloaded junk, then replaces the home screen with a clean launcher | ADB over Wi-Fi |
 | [pybravia](https://github.com/Drafteed/pybravia) | Power, volume, inputs, apps, picture settings and remote buttons from your computer | Sony's IP control (REST and IRCC) |
 
-Both live in `vendor/` as git submodules, so they can be updated from upstream. Everything specific to my TV is in `my-tv/`.
+Both are copied into `vendor/` and committed here, with my own changes to the launcher's dock (see below). Everything specific to my TV is in `my-tv/`.
 
 Nothing here roots the TV or uninstalls system apps. Packages are disabled, the original state is recorded first, and `make restore` puts it all back.
 
@@ -23,13 +23,11 @@ The first launcher build downloads about 1.5 GB (a JDK 17 image plus Android SDK
 ## Get the repo
 
 ```sh
-git clone --recursive https://github.com/<you>/VibeCode-sony-tv.git
+git clone https://github.com/<you>/VibeCode-sony-tv.git
 cd VibeCode-sony-tv
 make setup
 cp .env.example .env
 ```
-
-If you cloned without `--recursive`, `make setup` fetches the submodules for you.
 
 Open `.env` and fill in two values once you've done the TV steps below:
 
@@ -235,15 +233,15 @@ ADB on port 5555 is unencrypted, and anyone on your network who gets their compu
 | `tools/docker` | podman wrapper used to build the launcher |
 | `.env.example` | Template for `.env` (TV IP and key) |
 | `pyproject.toml`, `uv.lock` | Python dependencies (pybravia, installed from `vendor/`) |
-| `vendor/cleanyourtv`, `vendor/pybravia` | The upstream projects, as submodules |
+| `vendor/cleanyourtv`, `vendor/pybravia` | Copies of the upstream projects, with my launcher changes |
 
 Things that stay on your computer and never get committed: `.env`, the ADB key in `vendor/cleanyourtv/tools/adbkey/`, the restore records in `~/.cleanyourtv/`, and the built APK.
 
-To pull upstream updates later:
+## My changes to the launcher
 
-```sh
-git submodule update --remote
-```
+`vendor/cleanyourtv` started from upstream commit `b3ba652` and `vendor/pybravia` from `4ebf2da`. On top of that, the launcher's dock holds 1 to 7 apps (with `columns: 7` and `fill_dock: false` in my theme): "Add to dock" fills a free slot without asking which app to replace, and a dock app's menu has "Remove from dock". The code is in `DockSlots.java` and `MainActivity.java`.
+
+Upstream updates are no longer pulled automatically. To take one, copy the newer upstream files over `vendor/` and check that the dock changes are still there.
 
 ## Credits
 

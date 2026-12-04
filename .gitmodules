@@ -1,6 +1,0 @@
-[submodule "vendor/cleanyourtv"]
-	path = vendor/cleanyourtv
-	url = https://github.com/Gathin23/cleanyourtv
-[submodule "vendor/pybravia"]
-	path = vendor/pybravia
-	url = https://github.com/Drafteed/pybravia

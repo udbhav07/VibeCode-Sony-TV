@@ -9,7 +9,7 @@ PY = $(CYT)/tools/venv/bin/python
 
 .PHONY: help setup probe debloat apk launcher theme restore adb-closed
 help:
-	@echo "make setup       one-time: submodules, Python envs"
+	@echo "make setup       one-time: Python envs"
 	@echo "make probe       check the ADB connection to the TV"
 	@echo "make debloat     switch off everything listed in $(LIST) (saves a restore record first)"
 	@echo "make launcher    build the clean home screen in podman and make it the TV's Home"
@@ -19,7 +19,6 @@ help:
 	@echo "uv run bravia.py remote control through Sony's IP control (run it bare for the command list)"
 
 setup:
-	git submodule update --init --depth 1
 	uv sync
 	python3 -m venv $(CYT)/tools/venv && $(PY) -m pip install -q -r $(CYT)/tools/requirements.txt
 

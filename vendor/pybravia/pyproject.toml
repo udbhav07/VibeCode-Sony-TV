@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pybravia"
+version = "0.0.0"
+license = {text = "MIT"}
+description = "Python async library for remote control of Sony Bravia TVs 2013 and newer."
+readme = "README.md"
+authors = [{name = "Artem Draft"}]
+requires-python = ">=3.10"
+dependencies = [
+  "aiohttp>=3.14.0",
+  "yarl",
+]
+
+[project.urls]
+source = "https://github.com/Drafteed/pybravia"
+
+[dependency-groups]
+dev = [
+  "ruff==0.17.6",
+  "prek==0.5.12",
+  "ty==0.0.112",
+]
+test = [
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "pytest-cov==7.1.0",
+  "aiointercept==0.1.12",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+extend-select = [
+  "E",   # pycodestyle
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # bugbear
+  "UP",  # pyupgrade
+]
+fixable = ["ALL"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ty.rules]
+import-not-found = "warn"
+
+[tool.ty.src]
+exclude = ["tests"]
