@@ -1,0 +1,13 @@
+{
+  "dock_apps": [
+    "com.google.android.youtube.tv",
+    "in.startv.hotstar",
+    "com.netflix.ninja",
+    "com.amazon.amazonvideo.livingroom",
+    "com.sonyliv",
+    "com.jio.media.jiotvplus",
+    "com.spotify.tv.android"
+  ],
+  "hidden_apps": ["com.sony.dtv.tvx"],
+  "live_tv_package": "com.sony.dtv.tvx"
+}

@@ -1,0 +1,9 @@
+#!/bin/sh
+# `docker` for cleanyourtv's tools/docker-build.sh, backed by rootless podman on Fedora:
+# keep-id so --user $(id -u) is really this user on the mounted repo; label=disable so SELinux lets the container read it.
+if [ "$1" = run ]; then
+  shift
+  # IPv4: Java tried IPv6 for Gradle's GitHub-hosted download and timed out in the container.
+  exec podman run --userns=keep-id --security-opt label=disable -e JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true "$@"
+fi
+exec podman "$@"

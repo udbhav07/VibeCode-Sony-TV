@@ -1,0 +1,11 @@
+[project]
+name = "vibecode-sony-tv"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["pybravia"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+pybravia = { path = "vendor/pybravia", editable = true }
