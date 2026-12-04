@@ -96,7 +96,7 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
             if (pos < 0 || (!bandAll && pos >= dockSize)) continue;
             RecyclerView.ViewHolder vh = parent.getChildViewHolder(child);
             View card = vh instanceof AppAdapter.Holder ? ((AppAdapter.Holder) vh).card : child.findViewById(R.id.card);
-            if (card == null) continue;
+            if (card == null || card.getVisibility() != View.VISIBLE) continue;   // a free dock slot is not under the band
             float l = child.getLeft() + card.getLeft();
             float t = child.getTop() + card.getTop() + child.getTranslationY();
             float r = l + card.getWidth();

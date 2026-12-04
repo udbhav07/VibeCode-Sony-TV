@@ -22,6 +22,24 @@ public class DockSlotsTest {
         assertFalse(DockSlots.inDockRow(false, true, 0, 6));
     }
 
+    @Test public void aShorterDockSharesTheWholeRow() {
+        // Six apps in a seven-column dock: each gets the same, wider share and the spans still make one row.
+        assertEquals(DockSlots.dockSpan(0, 6, 7), DockSlots.dockSpan(5, 6, 7));
+        assertTrue(DockSlots.dockSpan(0, 6, 7) > DockSlots.ROW_SPANS / 7);
+        for (int columns = 2; columns <= 8; columns++) {
+            assertEquals(0, DockSlots.ROW_SPANS % columns);
+            for (int docked = 1; docked < columns; docked++) {
+                int sum = 0;
+                for (int p = 0; p < columns; p++) {
+                    int span = DockSlots.dockSpan(p, docked, columns);
+                    assertTrue(span >= 1);
+                    sum += span;
+                }
+                assertEquals(DockSlots.ROW_SPANS, sum);
+            }
+        }
+    }
+
     @Test public void addToDockFillsTheFirstFreeSlotWithoutAsking() {
         // Five apps in a seven-slot dock: the new one goes sixth; a full dock, or fill_dock true, asks instead.
         assertEquals(5, DockSlots.freeSlot(true, 5, 7));

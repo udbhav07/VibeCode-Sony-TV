@@ -621,7 +621,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         rtlAppGrid = getResources().getBoolean(R.bool.rtl_app_grid);
         // Mirror only the app grid; the header and other locales keep their own layouts.
         // single_row: one span laid out sideways, so the same adapter, glass and dock band serve a scrolling row.
-        grid.setLayoutManager(new GridLayoutManager(this, singleRow ? 1 : COLUMNS,
+        grid.setLayoutManager(new GridLayoutManager(this, singleRow ? 1 : DockSlots.ROW_SPANS,
                 singleRow ? RecyclerView.HORIZONTAL : RecyclerView.VERTICAL, false) {
             @Override
             protected boolean isLayoutRTL() {
@@ -674,7 +674,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             }
         });
         ((GridLayoutManager) grid.getLayoutManager()).setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
-            @Override public int getSpanSize(int position) { return !singleRow && adapter != null && adapter.isLibraryAt(position) ? COLUMNS : 1; }
+            @Override public int getSpanSize(int position) {
+                if (singleRow) return 1;
+                if (adapter != null && adapter.isLibraryAt(position)) return DockSlots.ROW_SPANS;
+                // A dock with free slots (fill_dock false) spreads its apps over the whole row.
+                if (adapter != null && adapter.hasEmptySlots() && position < COLUMNS) {
+                    return DockSlots.dockSpan(position, adapter.dockFilled(), COLUMNS);
+                }
+                return DockSlots.ROW_SPANS / COLUMNS;
+            }
         });
         grid.setHasFixedSize(true);
         grid.setItemAnimator(null);

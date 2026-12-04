@@ -62,6 +62,20 @@ final class DockSlots {
         return n;
     }
 
+    /** Grid spans per row: divisible by every column count from 1 to 8, so each share is a whole number. */
+    static final int ROW_SPANS = 840;
+
+    /**
+     * Spans for a dock-row position while the dock has free slots: the docked apps share the row evenly and each
+     * free slot keeps one span (a cell needs at least one), so a shorter dock spreads out instead of leaving a gap.
+     * `columns` stays the most apps the dock holds.
+     */
+    static int dockSpan(int position, int docked, int columns) {
+        int empty = columns - docked, each = (ROW_SPANS - empty) / docked;
+        if (position < docked) return each;
+        return position == docked ? ROW_SPANS - docked * each - (empty - 1) : 1;
+    }
+
     /** Whether a tile sits in the dock row: every tile of a single row, else the first `dockSize` of the grid. */
     static boolean inDockRow(boolean dockRow, boolean singleRow, int position, int dockSize) {
         return dockRow && (singleRow || position < dockSize);
