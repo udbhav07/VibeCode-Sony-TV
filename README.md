@@ -138,7 +138,7 @@ Restart the TV after `make debloat` and check that Home, your apps, HDMI inputs,
 
 ```json
 {
-  "dock_apps": ["com.google.android.youtube.tv", "in.startv.hotstar", "com.netflix.ninja", "..."],
+  "dock_apps": ["org.smarttube.stable", "in.startv.hotstar", "com.netflix.ninja", "..."],
   "hidden_apps": ["com.sony.dtv.tvx"],
   "live_tv_package": "com.sony.dtv.tvx"
 }
@@ -158,6 +158,24 @@ $TV 'pm uninstall com.example.unused'     # only for apps you installed from Pla
 ```
 
 Uninstall only apps you installed yourself (`pm list packages -3` lists them). You can reinstall those from the Play Store. System apps should only ever be disabled.
+
+## YouTube without ads: SmartTube
+
+[SmartTube](https://github.com/yuliskov/SmartTube) is an open-source YouTube app for Android TV with no ads. It also skips sponsor segments (SponsorBlock). It isn't on the Play Store, so install it from here:
+
+```sh
+make youtube
+```
+
+This asks the TV what CPU it has, downloads the matching APK from SmartTube's latest stable release on GitHub (`armeabi-v7a` for this TV), and installs it. It needs ADB on and about 30 MB free. Run the same command later to update, or use the updater inside the app.
+
+On the TV:
+
+1. Open SmartTube. My dock has it first, in place of YouTube (`org.smarttube.stable` in `my-tv/theme/config.json`).
+2. Sign in: Settings, then Accounts, then Add account. It shows a code; enter it at youtube.com/activate on your phone.
+3. Optional: Settings, then SponsorBlock, to pick which segments it skips.
+
+The official YouTube app stays installed and is still what your phone casts to. To cast to SmartTube instead, open SmartTube's Settings, then Remote control, then Link with phone.
 
 ## Control the TV from your computer: bravia.py
 
@@ -190,7 +208,7 @@ This re-enables everything `make debloat` disabled and gives Home back to Sony's
 
 It works from the record `make debloat` saved on your computer in `~/.cleanyourtv/`, not from the list, so editing `debloat.txt` afterwards doesn't change what restore brings back. The record is matched by the TV's IP and the list's full path, so restore from the same computer, with the TV at the same IP and the repo in the same folder. Without a matching record, restore still turns every listed package back on, but it also turns on any that were off from the factory, so copy `~/.cleanyourtv/` along if you move computers. ADB has to be switched on.
 
-Restore doesn't reinstall apps you uninstalled yourself. Get those from the Play Store again. The new launcher stays installed but is no longer Home.
+Restore doesn't reinstall apps you uninstalled yourself. Get those from the Play Store again. The new launcher stays installed but is no longer Home. SmartTube stays too; remove it like any app (Settings, then Apps) or with `$TV 'pm uninstall org.smarttube.stable'`.
 
 To drop only the dock settings and go back to the launcher's defaults:
 
@@ -231,6 +249,7 @@ ADB on port 5555 is unencrypted, and anyone on your network who gets their compu
 | `my-tv/debloat.txt` | The packages to switch off on this TV |
 | `my-tv/theme/config.json` | Dock apps and Live TV input for the new home screen |
 | `tools/docker` | podman wrapper used to build the launcher |
+| `tools/smarttube.sh` | Downloads and installs SmartTube (`make youtube`) |
 | `.env.example` | Template for `.env` (TV IP and key) |
 | `pyproject.toml`, `uv.lock` | Python dependencies (pybravia, installed from `vendor/`) |
 | `vendor/cleanyourtv`, `vendor/pybravia` | Copies of the upstream projects, with my launcher changes |
@@ -245,4 +264,4 @@ Upstream updates are no longer pulled automatically. To take one, copy the newer
 
 ## Credits
 
-cleanyourtv is by Gathin and contributors, and pybravia is by Artem Dordzhiev. Both are MIT licensed. The device notes in `vendor/cleanyourtv/docs/devices/sony-kd-55x9000h.md` cover the same firmware as this TV.
+cleanyourtv is by Gathin and contributors, and pybravia is by Artem Dordzhiev. Both are MIT licensed. SmartTube is by Yuriy Liskov (MIT) and is downloaded from its releases, not copied into this repo. The device notes in `vendor/cleanyourtv/docs/devices/sony-kd-55x9000h.md` cover the same firmware as this TV.

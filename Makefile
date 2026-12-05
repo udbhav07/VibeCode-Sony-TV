@@ -7,13 +7,14 @@ STOCK_LAUNCHER ?= com.google.android.tvlauncher
 CYT = vendor/cleanyourtv
 PY = $(CYT)/tools/venv/bin/python
 
-.PHONY: help setup probe debloat apk launcher theme restore adb-closed
+.PHONY: help setup probe debloat apk launcher theme youtube restore adb-closed
 help:
 	@echo "make setup       one-time: Python envs"
 	@echo "make probe       check the ADB connection to the TV"
 	@echo "make debloat     switch off everything listed in $(LIST) (saves a restore record first)"
 	@echo "make launcher    build the clean home screen in podman and make it the TV's Home"
 	@echo "make theme       push my-tv/theme (dock apps, Live TV) to the home screen"
+	@echo "make youtube     install/update SmartTube (YouTube without ads) for this TV's CPU"
 	@echo "make restore     undo debloat and give Home back to Sony's launcher"
 	@echo "make adb-closed  after switching USB debugging off, confirm port 5555 is closed"
 	@echo "uv run bravia.py remote control through Sony's IP control (run it bare for the command list)"
@@ -34,6 +35,7 @@ launcher: apk ; SKIP_BUILD=1 $(CYT)/launcher/build-and-install.sh
 theme:
 	@t=$$(mktemp -d) && cp -r my-tv/theme/. $$t && python3 tools/greeting.py $$t/config.json \
 	  && $(CYT)/tools/theme.sh $$t; s=$$?; rm -rf $$t; exit $$s
+youtube:   ; tools/smarttube.sh
 # Back to stock: re-enables what debloat disabled and hands Home back to Sony's launcher.
 restore:   ; $(CYT)/tools/restore.sh $(LIST) $(STOCK_LAUNCHER)
 adb-closed: ; $(PY) $(CYT)/tools/adb-closed.py $(TV_HOST)

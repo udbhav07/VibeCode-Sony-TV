@@ -1,5 +1,8 @@
 {
-  // The launcher builds in podman with JDK 17 (make apk); the local JDK is too new for its Gradle 8.9.
+  // The launcher builds in podman with JDK 17 (make apk); the local JDK is too new for its Gradle 8.9,
+  // so VS Code must not import the ~40 Gradle projects under vendor/ (one error popup each otherwise).
   "java.import.gradle.enabled": false,
+  "java.gradle.buildServer.enabled": "off",
+  "java.import.exclusions": ["**/vendor/**", "**/node_modules/**", "**/.metadata/**", "**/archetype-resources/**", "**/META-INF/maven/**"],
   "gradle.autoDetect": "off"
 }
